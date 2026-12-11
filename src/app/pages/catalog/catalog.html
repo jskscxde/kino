@@ -1,0 +1,51 @@
+<form (submit)="search($event)">
+<label for="movie-search">
+    Название фильма
+</label>
+<input id="movie-search" #searchInput [value]="searchDraft()" (input)="searchDraft.set(searchInput.value)">
+<button type="submit">Найти</button>
+</form>
+
+<h2>
+  Каталог фильмов
+</h2>
+
+<div class="filter-toggle">
+  <label>
+    <input type="checkbox" 
+           [checked]="onlyFavorites()" 
+           (change)="onlyFavorites.set(!onlyFavorites())">
+    Только избранные
+  </label>
+</div>
+
+@if(loading()){
+    <p>
+        Загружаем фильмы
+    </p>
+}@else {
+
+    <div class="films-grid">
+        @for (film of displayedFilms(); track film.kinopoiskId){
+            <app-film-card 
+                [film]="film" 
+                [saved]="favorites.has(film.kinopoiskId)" 
+                (toggleFavorite)="favorites.toggle($event)"
+            />
+        }@empty {
+            
+            <p>Нет фильмов, подходящих под фильтр.</p>
+        }
+    </div>
+
+    @if (!onlyFavorites()) {
+    <nav class="pagination">
+      <button (click)="changePage(page() - 1)" [disabled]="page() <= 1">Назад</button>
+      <span>{{ page() }} / {{ totalPages() }}</span>
+      <button (click)="changePage(page() + 1)" [disabled]="page() >= totalPages()">Вперед</button>
+    </nav>
+  }
+}
+
+
+

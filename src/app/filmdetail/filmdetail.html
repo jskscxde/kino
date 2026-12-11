@@ -1,0 +1,96 @@
+<!-- <p>filmdetail works!</p> -->
+<div class="film-detail-container">
+
+  <!-- Состояние загрузки -->
+  @if (loading()) {
+    <div class="loading">
+      <p>Загрузка информации о фильме...</p>
+    </div>
+  }
+
+  <!-- Состояние ошибки -->
+  @if (!loading() && !film()) {
+    <div class="error">
+      <p>Не удалось загрузить информацию о фильме.</p>
+    </div>
+  }
+
+
+  @if (film(); as filmData) {
+    <div class="film-info">
+
+   
+      <div class="film-header">
+        <img [src]="filmData.posterUrl" [alt]="filmData.nameRu ?? filmData.nameEn ?? 'Постер'" width="300"  class="poster">
+
+        <div class="film-meta">
+          <h1>{{ filmData.nameRu ?? filmData.nameEn }} ({{ filmData.year }})</h1>
+
+          @if (filmData.nameOriginal) {
+            <p><strong>Оригинальное название:</strong> {{ filmData.nameOriginal }}</p>
+          }
+
+        
+          @if (filmData.shortDescription) {
+        <div class="film-short-description">
+          <h2>Краткое описание</h2>
+          <p>{{ filmData.shortDescription }}</p>
+        </div>
+      }
+
+
+          <div class="ratings">
+            @if (filmData.ratingKinopoisk) {
+              <span class="rating">
+                <strong>Кинопоиск:</strong> {{ filmData.ratingKinopoisk }}
+                <!-- @if (filmData.ratingKinopoiskVoteCount) {
+                  <small>({{ filmData.ratingKinopoiskVoteCount }} голосов)</small>
+                } -->
+              </span>
+              <br>
+            }
+            @if (filmData.ratingImdb) {
+              <span class="rating"><strong>IMDb:</strong> {{ filmData.ratingImdb }}</span>
+            }
+          </div>
+
+          <p><strong>Год:</strong> {{ filmData.year }}</p>
+          <!-- <p><strong>Тип:</strong> {{ filmData.type }}</p> -->
+
+          @if (filmData.ratingAgeLimits) {
+            <p><strong>Возрастной рейтинг:</strong> {{ filmData.ratingAgeLimits }}+</p>
+          }
+
+          @if (filmData.slogan) {
+            <p><strong>Слоган:</strong> «{{ filmData.slogan }}»</p>
+          }
+
+          <div class="genres">
+            <strong>Жанры:</strong>
+            @for (genre of filmData.genres; track genre.genre) {
+              <span class="tag">{{ genre.genre }}</span>
+            }
+          </div>
+
+          <div class="countries">
+            <strong>Страны:</strong>
+            @for (country of filmData.countries; track country.country) {
+              <span class="tag">{{ country.country }}</span>
+            }
+          </div>
+        </div>
+      </div>
+
+     
+
+      
+      @if (filmData.description) {
+        <div class="film-description">
+          <h2>Описание</h2>
+          <p>{{ filmData.description }}</p>
+        </div>
+      }
+
+    </div>
+  }
+</div>

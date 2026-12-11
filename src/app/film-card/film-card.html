@@ -1,0 +1,27 @@
+<article class="film-card" [class.high-rating]="film().ratingKinopoisk !== null && film().ratingKinopoisk! > 8.5">
+  <a [routerLink]="['/film', film().kinopoiskId]" class="film-link">
+    <img [src]="film().posterUrlPreview" [alt]="film().nameRu || 'Постер'" class="film-poster">
+    <h2 class="film-title">{{ film().nameRu }}</h2>
+    <p class="film-year">{{ film().year }}</p>
+
+     <p class="film-country">
+      {{ getCountriesString(film().countries) }}
+    </p>
+
+    @if (film().ratingKinopoisk !== null) {
+      <p class="film-rating">
+        Рейтинг: <b>{{ film().ratingKinopoisk }}</b>
+      </p>
+    }
+  </a>
+
+
+  <button
+    type="button"
+    class="favorite-btn"
+    [class.saved]="saved()"
+    (click)="toggleFavorite.emit(film())"
+  >
+    {{ saved() ? '★ В избранном' : '☆ В избранное' }}
+  </button>
+</article>

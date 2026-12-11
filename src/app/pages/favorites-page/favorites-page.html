@@ -1,0 +1,15 @@
+<h1>Избранное</h1>
+
+@if (favorites.films().length === 0) {
+  <p>Пока ничего не добавлено. Перейдите в <a routerLink="/">каталог</a>.</p>
+} @else {
+  <div class="films-grid"> 
+    @for (film of favorites.films(); track film.kinopoiskId) {
+      <app-film-card
+        [film]="film"
+        [saved]="true"
+        (toggleFavorite)="favorites.toggle($event)"
+      />
+    }
+  </div>
+}

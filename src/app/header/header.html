@@ -1,0 +1,15 @@
+<header class="site-header">
+  <div class="header-inner">
+    <a routerLink="/" class="logo">Кадр</a>
+
+    <nav class="nav">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+        Каталог
+      </a>
+      <a routerLink="/favorites" routerLinkActive="active">
+        Избранное
+        <span class="badge">{{ favorites.films().length }}</span>
+      </a>
+    </nav>
+  </div>
+</header>
